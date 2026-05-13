@@ -11,6 +11,8 @@ from .views import (
     DashboardView,
 )
 
+from accounts.views import FreelancerProfileView, ClientProfileView
+
 urlpatterns = [
 
     # REGISTER
@@ -41,5 +43,15 @@ urlpatterns = [
     path(
         'dashboard/',
         DashboardView.as_view()
+    ),
+
+    path(
+        'freelancer/profile/',
+        FreelancerProfileView.as_view()
+),
+
+    path(
+        'client/profile/',
+        ClientProfileView.as_view()
     ),
 ]

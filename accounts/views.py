@@ -2,6 +2,16 @@ from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from .models import (
+    FreelancerProfile,
+    ClientProfile
+)
+
+from .serializers import (
+    FreelancerProfileSerializer,
+    ClientProfileSerializer
+)
+
 from django.contrib.auth import get_user_model
 
 from .serializers import RegisterSerializer, UserSerializer
@@ -64,3 +74,40 @@ class DashboardView(generics.GenericAPIView):
         return Response({
             'message': 'Unknown role'
         })
+
+class FreelancerProfileView(
+    generics.RetrieveUpdateAPIView
+):
+
+    serializer_class = (
+        FreelancerProfileSerializer
+    )
+
+    permission_classes = [
+        IsAuthenticated
+    ]
+
+    def get_object(self):
+
+        return FreelancerProfile.objects.get(
+            user=self.request.user
+        )
+
+
+class ClientProfileView(
+    generics.RetrieveUpdateAPIView
+):
+
+    serializer_class = (
+        ClientProfileSerializer
+    )
+
+    permission_classes = [
+        IsAuthenticated
+    ]
+
+    def get_object(self):
+
+        return ClientProfile.objects.get(
+            user=self.request.user
+        )

@@ -54,3 +54,30 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = '__all__'
+
+from .models import (
+    FreelancerProfile,
+    ClientProfile
+)
+
+
+class FreelancerProfileSerializer(
+    serializers.ModelSerializer
+):
+
+    class Meta:
+
+        model = FreelancerProfile
+
+        fields = '__all__'
+
+
+class ClientProfileSerializer(
+    serializers.ModelSerializer
+):
+
+    class Meta:
+
+        model = ClientProfile
+
+        fields = '__all__'
